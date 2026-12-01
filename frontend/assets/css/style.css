@@ -2315,6 +2315,19 @@ body.dark-theme .pill-refill-sync-box,
     background: var(--primary-green-dark);
 }
 
+/* Scrollable Grocery List container (5 visible items) */
+#groceryListContainer {
+    max-height: 478px;
+    overflow-y: auto;
+    padding: 2px 6px 2px 2px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(115, 55, 184, 0.28) transparent;
+}
+
+#groceryListContainer .grocery-item-card:last-child {
+    margin-bottom: 0;
+}
+
 /* Grocery Item Card matching prototype */
 .grocery-item-card {
     background: var(--bg-card);
@@ -3923,34 +3936,50 @@ body.dark-theme .ai-weekend-day-title,
     animation: slideUpFade 0.3s ease;
 }
 
-/* Elegant slim scrollbar for modal dialog box when overflowing */
-.modal-dialog-box::-webkit-scrollbar {
+/* Elegant slim scrollbar for modal dialog box & grocery list when overflowing */
+.modal-dialog-box::-webkit-scrollbar,
+#groceryListContainer::-webkit-scrollbar {
     width: 5px;
 }
 
-.modal-dialog-box::-webkit-scrollbar-track {
+.modal-dialog-box::-webkit-scrollbar-track,
+#groceryListContainer::-webkit-scrollbar-track {
     background: transparent;
     margin: 8px 0;
 }
 
-.modal-dialog-box::-webkit-scrollbar-thumb {
+.modal-dialog-box::-webkit-scrollbar-thumb,
+#groceryListContainer::-webkit-scrollbar-thumb {
     background: rgba(115, 55, 184, 0.28);
     border-radius: 9999px;
 }
 
-.modal-dialog-box::-webkit-scrollbar-thumb:hover {
+.modal-dialog-box::-webkit-scrollbar-thumb:hover,
+#groceryListContainer::-webkit-scrollbar-thumb:hover {
     background: var(--primary-purple);
+}
+
+html.dark-theme #groceryListContainer,
+body.dark-theme #groceryListContainer,
+[data-theme="dark"] #groceryListContainer {
+    scrollbar-color: rgba(142, 79, 224, 0.38) transparent;
 }
 
 html.dark-theme .modal-dialog-box::-webkit-scrollbar-thumb,
 body.dark-theme .modal-dialog-box::-webkit-scrollbar-thumb,
-[data-theme="dark"] .modal-dialog-box::-webkit-scrollbar-thumb {
+[data-theme="dark"] .modal-dialog-box::-webkit-scrollbar-thumb,
+html.dark-theme #groceryListContainer::-webkit-scrollbar-thumb,
+body.dark-theme #groceryListContainer::-webkit-scrollbar-thumb,
+[data-theme="dark"] #groceryListContainer::-webkit-scrollbar-thumb {
     background: rgba(142, 79, 224, 0.38);
 }
 
 html.dark-theme .modal-dialog-box::-webkit-scrollbar-thumb:hover,
 body.dark-theme .modal-dialog-box::-webkit-scrollbar-thumb:hover,
-[data-theme="dark"] .modal-dialog-box::-webkit-scrollbar-thumb:hover {
+[data-theme="dark"] .modal-dialog-box::-webkit-scrollbar-thumb:hover,
+html.dark-theme #groceryListContainer::-webkit-scrollbar-thumb:hover,
+body.dark-theme #groceryListContainer::-webkit-scrollbar-thumb:hover,
+[data-theme="dark"] #groceryListContainer::-webkit-scrollbar-thumb:hover {
     background: #8E4FE0;
 }
 
@@ -4626,6 +4655,10 @@ body.dark-theme .ai-smart-fill-banner,
     .grocery-container {
         padding: 18px 14px;
         border-radius: var(--radius-lg);
+    }
+    #groceryListContainer {
+        max-height: 382px;
+        padding-right: 4px;
     }
     .grocery-add-bar {
         flex-wrap: wrap;
